@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marke-teens | Bootcamp de Marketing VAC UCAB</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Poppins', sans-serif; }
+        body { background-color: #f8fafc; overflow-x: hidden; }
+
+        /* Vistas */
+        .view-section { display: none; opacity: 0; transition: opacity 0.4s ease; }
+        .view-section.active { display: flex; opacity: 1; }
+
+        /* Tabs */
+        .tab-content { display: none; animation: slideUp 0.4s ease-out forwards; opacity: 0; transform: translateY(16px); }
+        .tab-content.active { display: block; }
+        @keyframes slideUp { to { opacity: 1; transform: translateY(0); } }
+
+        /* Sidebar */
+        .sidebar-transition { transition: transform 0.3s ease-in-out; }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #b5d52b; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #162e4d; }
+
+        /* Colores base */
+        .bg-ucabBlue { background-color: #162e4d; }
+        .text-ucabBlue { color: #162e4d; }
+        .bg-ucabGreen { background-color: #b5d52b; }
+        .text-ucabGreen { color: #b5d52b; }
+        .border-ucabGreen { border-color: #b5d52b; }
+
+        /* Card de módulo */
+        .mod-card {
+            background: white;
+            border-radius: 24px;
+            padding: 28px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+        }
+        .mod-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,0.13); }
+
+        /* Icono de módulo */
+        .mod-icon {
+            width: 60px; height: 60px;
+            border-radius: 16px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 26px;
+            margin-bottom: 16px;
+            flex-shrink: 0;
+        }
+
+        /* Glass card */
+        .glass-card {
+            background: rgba(255,255,255,0.97);
+            border: 1px solid rgba(255,255,255,0.6);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        }
+
+        /* Recurso link */
+        .recurso-link {
+            display: flex; align-items: flex-start; gap: 14px;
+            padding: 16px 20px;
+            background: white;
+            border-radius: 16px;
+            border: 2px solid #f0f0f0;
+            text-decoration: none;
+            transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+        }
+        .recurso-link:hover { border-color: #ef4444; box-shadow: 0 8px 24px rgba(239,68,68,0.12); transform: translateY(-2px); }
+
+        /* Actividad box */
+        .actividad-box {
+            border-radius: 20px;
+            padding: 28px 32px;
+            border: 2px solid;
+            margin-top: 32px;
+            margin-bottom: 32px;
+        }
+
+        /* Sub-sección */
+        .subseccion { margin-bottom: 36px; }
+        .subseccion h3 {
+            font-weight: 900;
+            font-size: 1.25rem;
+            display: flex; align-items: center; gap: 12px;
+            margin-bottom: 16px;
+        }
+        .subseccion-icon {
+            width: 40px; height: 40px; border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 16px; color: white; flex-shrink: 0;
+        }
+
+        /* Grid 4Ps / Segmentación */
+        .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        @media (max-width: 480px) { .info-grid { grid-template-columns: 1fr; } }
+
+        .info-card {
+            border-radius: 14px;
+            padding: 16px;
+            border: 2px solid;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .info-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+        .info-card h4 {
+            font-weight: 800;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex; align-items: center; gap: 8px;
+            margin-bottom: 6px;
+        }
+        .info-card .ic-badge {
+            width: 28px; height: 28px; border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 12px; color: white; flex-shrink: 0;
+        }
+        .info-card p { font-size: 0.8rem; line-height: 1.5; }
+
+        /* Tag de sesión */
+        .session-tag {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 5px 14px; border-radius: 999px;
+            font-size: 0.75rem; font-weight: 800;
+            text-transform: uppercase; letter-spacing: 0.06em;
+            margin-bottom: 14px;
+        }
+
+        /* Barra de menú */
+        .menu-btn {
+            width: 100%; text-align: left;
+            padding: 12px 18px; border-radius: 12px;
+            font-weight: 700; font-size: 0.875rem;
+            display: flex; align-items: center; gap: 10px;
+            transition: background 0.2s, border-color 0.2s;
+            border-left: 4px solid transparent;
+            color: #6b7280;
+            background: transparent;
+            cursor: pointer;
+        }
+        .menu-btn:hover { background: #f9fafb; border-left-color: #b5d52b; color: #162e4d; }
+        .menu-btn .micon {
+            width: 32px; height: 32px; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 14px; flex-shrink: 0;
+        }
+
+        /* Timeline marketing */
+        .timeline-wrap {
+            background: linear-gradient(135deg, #162e4d, #1e40af);
+            border-radius: 20px; padding: 24px;
+            overflow-x: auto;
+        }
+        .timeline-inner {
+            display: flex; align-items: center;
+            gap: 8px; min-width: 600px; padding: 8px 0;
+        }
+        .tl-step { text-align: center; flex: 1; }
+        .tl-circle {
+            width: 52px; height: 52px; border-radius: 50%;
+            background: rgba(255,255,255,0.15);
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 900; font-size: 1rem; color: white;
+            margin: 0 auto 8px;
+        }
+        .tl-circle.active { background: #b5d52b; color: #162e4d; }
+        .tl-label { font-size: 0.65rem; font-weight: 700; color: rgba(255,255,255,0.85); text-transform: uppercase; line-height: 1.3; }
+        .tl-label.active { color: #b5d52b; }
+        .tl-arrow { color: rgba(255,255,255,0.4); font-size: 0.9rem; flex-shrink: 0; }
+
+        /* FODA */
+        .foda-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        @media (max-width: 480px) { .foda-grid { grid-template-columns: 1fr; } }
+        .foda-card { border-radius: 16px; padding: 20px; border: 2px solid; }
+        .foda-card .foda-letra { font-size: 2rem; font-weight: 900; margin-right: 6px; }
+
+        /* Pitch steps */
+        .pitch-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 32px; }
+        @media (max-width: 480px) { .pitch-grid { grid-template-columns: 1fr; } }
+        .pitch-card {
+            background: white; border-radius: 20px; padding: 24px;
+            border: 2px solid #e5e7eb; position: relative; padding-top: 36px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .pitch-card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(0,0,0,0.1); }
+        .pitch-num {
+            position: absolute; top: -18px; left: 20px;
+            width: 36px; height: 36px; border-radius: 50%;
+            background: #162e4d; color: white;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 900; font-size: 1rem;
+            border: 4px solid white; box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        /* IA cards */
+        .ia-card {
+            background: white; border-radius: 20px;
+            padding: 24px 28px; border: 2px solid #e5e7eb;
+            display: flex; gap: 20px; align-items: flex-start;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .ia-card:hover { box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .ia-icon {
+            width: 64px; height: 64px; border-radius: 18px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 28px; flex-shrink: 0;
+        }
+        @media (max-width: 480px) { .ia-card { flex-direction: column; } }
+
+        /* Comparativa Tradicional vs Digital */
+        .vs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        @media (max-width: 480px) { .vs-grid { grid-template-columns: 1fr; } }
+
+        /* Canales */
+        .canal-row { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 12px; border: 2px solid; margin-bottom: 10px; }
+
+        /* Mezcla comunicación */
+        .mix-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; }
+        @media (max-width: 500px) { .mix-grid { grid-template-columns: repeat(2,1fr); } }
+        .mix-card { background: white; border-radius: 14px; padding: 16px 10px; text-align: center; border: 2px solid #f0f0f0; transition: transform 0.2s; }
+        .mix-card:hover { transform: translateY(-3px); }
+        .mix-card i { font-size: 28px; margin-bottom: 8px; display: block; }
+        .mix-card span { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: #374151; }
+
+        /* Encuestas */
+        .enc-row { border-radius: 12px; padding: 14px 18px; border: 2px solid; margin-bottom: 10px; }
+
+        /* Cual / Cuant */
+        .research-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        @media (max-width: 480px) { .research-grid { grid-template-columns: 1fr; } }
+
+        /* Herramientas digitales */
+        .tool-row { display: flex; align-items: center; gap: 14px; padding: 14px 18px; background: white; border-radius: 12px; border: 2px solid #f0f0f0; margin-bottom: 10px; }
+
+        /* Reto publicidad */
+        .reto-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+        @media (max-width: 500px) { .reto-grid { grid-template-columns: 1fr; } }
+        .reto-card { background: white; border-radius: 16px; padding: 20px; text-align: center; border-bottom: 4px solid; }
+        .reto-card i { font-size: 36px; display: block; margin-bottom: 10px; }
+
+        /* Insight */
+        .insight-box { background: #fff7ed; border: 2px solid #fed7aa; border-radius: 16px; padding: 20px 24px; }
+        .insight-row { background: white; border-radius: 12px; padding: 16px; border: 2px solid #e5e7eb; margin-bottom: 10px; }
+
+        /* Prompt box */
+        .prompt-box { background: #f0fdf4; border: 2px solid #bbf7d0; border-radius: 12px; padding: 14px 18px; }
+        .prompt-box p.label { font-size: 0.7rem; font-weight: 800; color: #15803d; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
+        .prompt-box p.text { font-family: monospace; font-size: 0.82rem; color: #1e40af; line-height: 1.5; }
+
+        /* Tip box */
+        .tip-box { background: #fefce8; border: 2px dashed #fbbf24; border-radius: 16px; padding: 20px 24px; text-align: center; margin-bottom: 32px; }
+    </style>
+</head>
+<body class="text-gray-800 min-h-screen flex flex-col">
+
+<!-- ===== HEADER ===== -->
+<header class="bg-ucabBlue text-white shadow-xl sticky top-0 z-50">
+    <div style="max-width:1200px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;">
+        <div style="cursor:pointer;display:flex;align-items:center;gap:14px;" onclick="showHome()">
+            <div style="background:#b5d52b;width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <i class="fa-solid fa-rocket" style="color:#162e4d;font-size:20px;"></i>
+            </div>
+            <div>
+                <h1 style="font-size:clamp(1.2rem,4vw,1.8rem);font-weight:900;letter-spacing:-0.5px;line-height:1;text-transform:uppercase;">
+                    MARKE-<span style="color:#b5d52b;">TEENS</span>
+                </h1>
+                <p style="font-size:0.65rem;font-weight:700;letter-spacing:0.12em;color:#bfdbfe;text-transform:uppercase;margin-top:2px;">Bootcamp VAC UCAB</p>
+            </div>
+        </div>
+        <button onclick="showHome()" id="btn-home-nav" style="display:none;align-items:center;gap:8px;background:rgba(255,255,255,0.15);padding:8px 16px;border-radius:10px;font-weight:700;font-size:0.85rem;cursor:pointer;border:1px solid rgba(255,255,255,0.2);color:white;">
+            <i class="fa-solid fa-house"></i> Inicio
+        </button>
+    </div>
+</header>
+
+<!-- ===== VISTA HOME ===== -->
+<section id="view-home" class="view-section active flex-col flex-grow">
+    <div style="max-width:1200px;margin:0 auto;padding:40px 20px;width:100%;">
+
+        <!-- Hero -->
+        <div style="display:flex;flex-direction:column;align-items:center;gap:32px;margin-bottom:60px;text-align:center;">
+            <div style="max-width:680px;">
+                <div style="display:inline-flex;align-items:center;gap:8px;background:#b5d52b;color:#162e4d;padding:6px 18px;border-radius:999px;font-size:0.75rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:20px;">
+                    <i class="fa-solid fa-rocket"></i> Para Jóvenes Emprendedores
+                </div>
+                <h2 style="font-size:clamp(1.8rem,5vw,3.2rem);font-weight:900;color:#162e4d;line-height:1.15;margin-bottom:18px;">
+                    Descubre el poder del<br>
+                    <span style="background:linear-gradient(90deg,#162e4d,#b5d52b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Marketing Real</span>
+                </h2>
+                <p style="font-size:clamp(0.95rem,2.5vw,1.15rem);color:#4b5563;line-height:1.7;margin-bottom:28px;">
+                    Un viaje interactivo de <strong>5 sesiones</strong> donde aprenderás cómo piensan las grandes marcas, cómo entender a tu cliente y cómo crear estrategias con IA para tu propio proyecto.
+                </p>
+                <button onclick="document.getElementById('temario').scrollIntoView({behavior:'smooth'})"
+                    style="background:#162e4d;color:white;font-weight:800;font-size:1rem;padding:14px 32px;border-radius:16px;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:10px;">
+                    Explorar los Módulos <i class="fa-solid fa-arrow-down"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Temario -->
+        <div id="temario">
+            <div style="text-align:center;margin-bottom:36px;">
+                <h3 style="font-size:clamp(1.4rem,4vw,2.2rem);font-weight:900;color:#162e4d;margin-bottom:10px;">🗺️ El Mapa del Bootcamp</h3>
+                <p style="color:#6b7280;font-size:0.95rem;max-width:560px;margin:0 auto;line-height:1.6;">Haz clic en cualquier módulo para sumergirte en el contenido, ver ejemplos reales y completar los retos de la sesión.</p>
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px;">
+
+                <!-- Mod 1 -->
+                <div class="mod-card" style="border-color:#dbeafe;" onclick="goToModule('mod1')">
+                    <div class="mod-icon" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8);">
+                        <i class="fa-solid fa-dna" style="color:white;"></i>
+                    </div>
+                    <span style="font-size:0.7rem;font-weight:800;color:#6b7280;text-transform:uppercase;letter-spacing:0.08em;">Sesión 1</span>
+                    <h4 style="font-size:1.2rem;font-weight:900;color:#111827;margin:4px 0 8px;">El ADN del Marketing</h4>
+                    <p style="font-size:0.82rem;color:#6b7280;line-height:1.6;margin-bottom:14px;">Diferencia entre necesidad y deseo, las famosas 4 P's y cómo generar valor real.</p>
+                    <span style="color:#3b82f6;font-weight:800;font-size:0.82rem;display:flex;align-items:center;gap:6px;"><i class="fa-solid fa-arrow-right"></i> Entrar a la clase</span>
+                </div>
+
+                <!-- Mod 2 -->
+                <div class="mod-card" style="border-color:#fce7f3;" onclick="goToModule('mod2')">
+                    <div class="mod-icon" style="background:linear-gradient(135deg,#ec4899,#be185d);">
+                        <i class="fa-solid fa-heart" style="color:white;"></i>
+                    </div>
+                    <span style="font-size:0.7rem;font-weight:800;color:#6b7280;text-transform:uppercase;letter-spacing:0.08em;">Sesión 2</span>
+                    <h4 style="font-size:1.2rem;font-weight:900;color:#111827;margin:4px 0 8px;">¿Quién es tu "Crush"?</h4>
+                    <p style="font-size:0.82rem;color:#6b7280;line-height:1.6;margin-bottom:14px;">Segmentación, Neuromarketing y cómo crear a tu Buyer Persona ideal.</p>
+                    <span style="color:#ec4899;font-weight:800;font-size:0.82rem;display:flex;align-items:center;gap:6px;"><i class="fa-solid fa-arrow-right"></i> Entrar a la clase</span>
+                </div>
+
+                <!-- Mod 3 -->
+                <div class="mod-card" style="border-color:#ede9fe;" onclick="goToModule('mod3')">
+                    <div class="mod-icon" style="background:linear-gradient(135deg,#a855f7,#7e22ce);">
+                        <i class="fa-solid fa-bullhorn" style="color:white;"></i>
+                    </div>
+                    <span style="font-size:0.7rem;font-weight:800;color:#6b7280;text-transform:uppercase;letter-spacing:0.08em;">Sesión 3</span>
+                    <h4 style="font-size:1.2rem;font-weight:900;color:#111827;margin:4px 0 8px;">El Arte de Hacer Ruido</h4>
+                    <p style="font-size:0.82rem;color:#6b7280;line-height:1.6;margin-bottom:14px;">Inbound marketing, publicidad en TikTok, el embudo AIDA y el gran Reto Publicitario.</p>
+                    <span style="color:#a855f7;font-weight:800;font-size:0.82rem;display:flex;align-items:center;gap:6px;"><i class="fa-solid fa-arrow-right"></i> Entrar a la clase</span>
+                </div>
+
+                <!-- Mod 4 -->
+                <div class="mod-card" style="border-color:#fed7aa;" onclick="goToModule('mod4')">
+                    <div class="mod-icon" style="background:linear-gradient(135deg,#f97316,#c2410c);">
+                        <i class="fa-solid fa-chart-pie" style="color:white;"></i>
+                    </div>
+                    <span style="font-size:0.7rem;font-weight:800;color:#6b7280;text-transform:uppercase;letter-spacing:0.08em;">Sesión 4</span>
+                    <h4 style="font-size:1.2rem;font-weight:900;color:#111827;margin:4px 0 8px;">Investigación y Encuestas</h4>
+                    <p style="font-size:0.82rem;color:#6b7280;line-height:1.6;margin-bottom:14px;">Investigación Low Cost, validación de ideas y la métrica de satisfacción NPS.</p>
+                    <span style="color:#f97316;font-weight:800;font-size:0.82rem;display:flex;align-items:center;gap:6px;"><i class="fa-solid fa-arrow-right"></i> Entrar a la clase</span>
+                </div>
+
+                <!-- Mod 5 -->
+                <div class="mod-card" style="border-color:#fecaca;" onclick="goToModule('mod5')">
+                    <div class="mod-icon" style="background:linear-gradient(135deg,#ef4444,#991b1b);">
+                        <i class="fa-solid fa-water" style="color:white;"></i>
+                    </div>
+                    <span style="font-size:0.7rem;font-weight:800;color:#ef4444;text-transform:uppercase;letter-spacing:0.08em;">Sesión 5 — FINAL</span>
+                    <h4 style="font-size:1.2rem;font-weight:900;color:#111827;margin:4px 0 8px;">Shark Tank 🦈</h4>
+                    <p style="font-size:0.82rem;color:#6b7280;line-height:1.6;margin-bottom:14px;">Presentación final de proyectos. Cómo estructurar tu pitch para convencer a todos.</p>
+                    <span style="color:#ef4444;font-weight:800;font-size:0.82rem;display:flex;align-items:center;gap:6px;"><i class="fa-solid fa-arrow-right"></i> Entrar a la clase</span>
+                </div>
+
+                <!-- IA -->
+                <div class="mod-card" style="background:linear-gradient(135deg,#0f172a,#162e4d);border-color:#0e7490;" onclick="goToModule('ia-tools')">
+                    <div class="mod-icon" style="background:rgba(255,255,255,0.12);border:2px solid rgba(255,255,255,0.2);">
+                        <i class="fa-solid fa-robot" style="color:#2dd4bf;"></i>
+                    </div>
+                    <span style="font-size:0.7rem;font-weight:800;color:#2dd4bf;text-transform:uppercase;letter-spacing:0.08em;">Bonus Track</span>
+                    <h4 style="font-size:1.2rem;font-weight:900;color:white;margin:4px 0 8px;">Herramientas de IA</h4>
+                    <p style="font-size:0.82rem;color:#94a3b8;line-height:1.6;margin-bottom:14px;">Aprende a usar ChatGPT, Canva IA y CapCut para hacer tus trabajos más rápido.</p>
+                    <span style="color:#2dd4bf;font-weight:800;font-size:0.82rem;display:flex;align-items:center;gap:6px;"><i class="fa-solid fa-bolt"></i> Descubrir el futuro</span>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== SIDEBAR OVERLAY ===== -->
+<div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(22,46,77,0.55);backdrop-filter:blur(4px);z-index:55;opacity:0;transition:opacity 0.3s;" onclick="toggleMenu()"></div>
+
+<!-- ===== SIDEBAR ===== -->
+<nav id="sidebar-menu" style="position:fixed;top:66px;left:0;height:calc(100vh - 66px);width:300px;background:white;box-shadow:4px 0 30px rgba(0,0,0,0.12);z-index:60;transform:translateX(-100%);display:flex;flex-direction:column;border-right:4px solid #b5d52b;" class="sidebar-transition">
+
+    <!-- Header sidebar -->
+    <div style="padding:18px 20px;border-bottom:2px solid #f3f4f6;display:flex;justify-content:space-between;align-items:center;flex-shrink:0;">
+        <span style="font-size:0.75rem;font-weight:900;color:#162e4d;text-transform:uppercase;letter-spacing:0.1em;display:flex;align-items:center;gap:8px;">
+            <i class="fa-solid fa-book-open" style="color:#b5d52b;"></i> Menú de Clases
+        </span>
+        <button onclick="toggleMenu()" style="background:none;border:none;cursor:pointer;color:#9ca3af;font-size:1.3rem;"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <!-- Búsqueda -->
+    <div style="padding:12px 16px;border-bottom:2px solid #f3f4f6;flex-shrink:0;">
+        <div style="position:relative;">
+            <i class="fa-solid fa-magnifying-glass" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);color:#9ca3af;font-size:0.8rem;"></i>
+            <input type="text" id="menu-search" placeholder="Buscar módulo..."
+                onkeyup="filterMenu(this.value)"
+                style="width:100%;padding:9px 12px 9px 32px;border-radius:10px;border:2px solid #e5e7eb;font-size:0.82rem;font-family:Poppins,sans-serif;outline:none;transition:border-color 0.2s;"
+                onfocus="this.style.borderColor='#b5d52b'" onblur="this.style.borderColor='#e5e7eb'">
+        </div>
+    </div>
+
+    <!-- Items -->
+    <div style="padding:16px;overflow-y:auto;flex-grow:1;">
+        <button onclick="showHome();toggleMenu();" class="menu-btn" style="background:#f0fdf4;border-color:#b5d52b;color:#162e4d;margin-bottom:16px;">
+            <div class="micon" style="background:#162e4d;"><i class="fa-solid fa-arrow-left" style="color:#b5d52b;font-size:12px;"></i></div>
+            Volver al Inicio
+        </button>
+
+        <p style="font-size:0.68rem;font-weight:900;color:#b5d52b;text-transform:uppercase;letter-spacing:0.1em;padding:0 4px;margin-bottom:10px;">Programa</p>
+
+        <button onclick="openTab('mod1');toggleMenu();" class="menu-btn menu-item" data-name="adn">
+            <div class="micon" style="background:#dbeafe;"><i class="fa-solid fa-dna" style="color:#1d4ed8;"></i></div>
+            Sesión 1 — El ADN
+        </button>
+        <button onclick="openTab('mod2');toggleMenu();" class="menu-btn menu-item" data-name="cliente">
+            <div class="micon" style="background:#fce7f3;"><i class="fa-solid fa-heart" style="color:#be185d;"></i></div>
+            Sesión 2 — El Cliente
+        </button>
+        <button onclick="openTab('mod3');toggleMenu();" class="menu-btn menu-item" data-name="ruido publicidad">
+            <div class="micon" style="background:#ede9fe;"><i class="fa-solid fa-bullhorn" style="color:#7e22ce;"></i></div>
+            Sesión 3 — Haz Ruido
+        </button>
+        <button onclick="openTab('mod4');toggleMenu();" class="menu-btn menu-item" data-name="validacion investigacion">
+            <div class="micon" style="background:#ffedd5;"><i class="fa-solid fa-chart-pie" style="color:#c2410c;"></i></div>
+            Sesión 4 — Validación
+        </button>
+        <button onclick="openTab('mod5');toggleMenu();" class="menu-btn menu-item" data-name="shark tank final">
+            <div class="micon" style="background:#fef2f2;"><i class="fa-solid fa-water" style="color:#991b1b;"></i></div>
+            Sesión 5 — Shark Tank
+        </button>
+
+        <div style="height:1px;background:#e5e7eb;margin:16px 0;"></div>
+
+        <button onclick="openTab('ia-tools');toggleMenu();" class="menu-btn menu-item" data-name="ia herramientas" style="background:linear-gradient(135deg,#162e4d,#1e40af);color:white;border-left-color:#2dd4bf;border-radius:12px;">
+            <div class="micon" style="background:rgba(255,255,255,0.15);"><i class="fa-solid fa-robot" style="color:#2dd4bf;"></i></div>
+            IA Tools — Bonus
+        </button>
+    </div>
+</nav>
+
+<!-- ===== DASHBOARD ===== -->
+<main id="view-dashboard" class="view-section flex-grow" style="flex-direction:column;">
+    <div style="max-width:900px;margin:0 auto;padding:24px 16px;width:100%;">
+
+        <!-- Top bar -->
+        <div style="display:flex;justify-content:space-between;align-items:center;background:white;padding:12px 18px;border-radius:16px;box-shadow:0 2px 12px rgba(0,0,0,0.06);border:2px solid #f3f4f6;margin-bottom:20px;">
+            <button onclick="toggleMenu()" style="background:#162e4d;color:white;padding:10px 20px;border-radius:12px;font-weight:800;font-size:0.85rem;border:none;cursor:pointer;display:flex;align-items:center;gap:8px;">
+                <i class="fa-solid fa-bars"></i> <span>Temario</span>
+            </button>
+            <span style="font-size:0.8rem;font-weight:700;color:#b5d52b;display:flex;align-items:center;gap:6px;" class="hidden sm:flex">
+                <i class="fa-solid fa-circle-info"></i> Selecciona un módulo
+            </span>
+        </div>
+
+        <!-- Content card -->
+        <div class="glass-card" style="border-radius:24px;padding:clamp(20px,5vw,44px);min-height:560px;border-top:8px solid #b5d52b;">
+
+            <!-- ==================== MOD 1 ==================== -->
+            <div id="mod1" class="tab-content">
+                <div class="session-tag" style="background:#dbeafe;color:#1d4ed8;"><i class="fa-solid fa-dna"></i> Sesión 1</div>
+                <h2 style="font-size:clamp(1.6rem,4vw,2.6rem);font-weight:900;color:#111827;margin-bottom:10px;line-height:1.2;">Principios del Marketing 🧬</h2>
+                <p style="font-size:1rem;color:#4b5563;border-left:4px solid #b5d52b;padding-left:16px;margin-bottom:36px;font-style:italic;line-height:1.7;">Los Cimientos del Valor: Entender que el marketing no es "vender cosas", sino crear y capturar valor.</p>
+
+                <!-- 1. Qué es el marketing -->
+                <div class="subseccion">
+                    <h3 style="color:#1d4ed8;">
+                        <span class="subseccion-icon" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8);"><i class="fa-solid fa-handshake-angle"></i></span>
+                        1. ¿Qué es el Marketing Realmente?
+                    </h3>
+                    <div style="background:#f0f9ff;border:2px solid #bae6fd;border-radius:14px;padding:20px 24px;">
+                        <p style="color:#374151;line-height:1.75;">Es el <strong>intercambio de valor</strong> entre la marca y el usuario. No es solo poner publicidad en Instagram; es una estrategia integral. Significa entender una necesidad, construir una solución y comunicarla de forma que el cliente sienta que ganó más de lo que pagó.</p>
+                    </div>
+                </div>
+
+                <!-- 2. Las 4 Ps -->
+                <div class="subseccion">
+                    <h3 style="color:#1d4ed8;">
+                        <span class="subseccion-icon" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8);"><i class="fa-solid fa-cube"></i></span>
+                        2. El Marketing Mix (Las 4 Ps)
+                    </h3>
+                    <p style="color:#6b7280;margin-bottom:16px;font-size:0.9rem;">El pilar clásico y el "kit de herramientas" básico de cualquier mercadólogo:</p>
+                    <div class="info-grid">
+                        <div class="info-card" style="background:#eff6ff;border-color:#bfdbfe;">
+                            <h4><span class="ic-badge" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8);"><i class="fa-solid fa-box"></i></span><span style="color:#1d4ed8;">PRODUCTO</span></h4>
+                            <p style="color:#374151;">📦 Lo que ofreces. ¿Qué problema resuelve? ¿Cómo es su empaque?</p>
+                        </div>
+                        <div class="info-card" style="background:#f0fdf4;border-color:#bbf7d0;">
+                            <h4><span class="ic-badge" style="background:linear-gradient(135deg,#22c55e,#15803d);"><i class="fa-solid fa-tags"></i></span><span style="color:#15803d;">PRECIO</span></h4>
+                            <p style="color:#374151;">💰 El valor percibido. No es solo el costo, sino cuánto vale para el cliente.</p>
+                        </div>
+                        <div class="info-card" style="background:#faf5ff;border-color:#e9d5ff;">
+                            <h4><span class="ic-badge" style="background:linear-gradient(135deg,#a855f7,#7e22ce);"><i class="fa-solid fa-store"></i></span><span style="color:#7e22ce;">PLAZA</span></h4>
+                            <p style="color:#374151;">🏪 ¿Dónde lo compran? Tienda física, e-commerce o WhatsApp.</p>
+                        </div>
+                        <div class="info-card" style="background:#fff7ed;border-color:#fed7aa;">
+                            <h4><span class="ic-badge" style="background:linear-gradient(135deg,#f97316,#c2410c);"><i class="fa-solid fa-bullhorn"></i></span><span style="color:#c2410c;">PROMOCIÓN</span></h4>
+                            <p style="color:#374151;">📣 ¿Cómo se entera la gente? Redes sociales, descuentos, publicidad.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Evolución -->
+                <div class="subseccion">
+                    <h3 style="color:#1d4ed8;">
+                        <span class="subseccion-icon" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8);"><i class="fa-solid fa-timeline"></i></span>
+                        3. Evolución del Marketing
+                    </h3>
+                    <div class="timeline-wrap">
+                        <div class="timeline-inner">
+                            <div class="tl-step"><div class="tl-circle">1.0</div><div class="tl-label">Centrado en<br>el Producto</div></div>
+                            <div class="tl-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+                            <div class="tl-step"><div class="tl-circle">2.0</div><div class="tl-label">Centrado en<br>el Consumidor</div></div>
+                            <div class="tl-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+                            <div class="tl-step"><div class="tl-circle">3.0</div><div class="tl-label">Centrado en<br>los Valores</div></div>
+                            <div class="tl-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+                            <div class="tl-step"><div class="tl-circle">4.0</div><div class="tl-label">Transición<br>a lo Digital</div></div>
+                            <div class="tl-arrow" style="color:#b5d52b;"><i class="fa-solid fa-chevron-right"></i></div>
+                            <div class="tl-step"><div class="tl-circle active">5.0</div><div class="tl-label active">Tecnología +<br>Bienestar Humano</div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. FODA -->
+                <div class="subseccion">
+                    <h3 style="color:#1d4ed8;">
+                        <span class="subseccion-icon" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8);"><i class="fa-solid fa-chess-board"></i></span>
+                        4. Análisis FODA (SWOT)
+                    </h3>
+                    <p style="color:#6b7280;margin-bottom:16px;font-size:0.9rem;">La herramienta de diagnóstico esencial antes de lanzar cualquier campaña o negocio:</p>
+                    <div class="foda-grid">
+                        <div class="foda-card" style="background:#f0fdf4;border-color:#bbf7d0;">
+                            <p style="color:#15803d;font-size:1.1rem;font-weight:900;display:flex;align-items:baseline;gap:4px;"><span class="foda-letra">F</span><span style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.05em;">ortalezas</span></p>
+                            <p style="font-size:0.82rem;color:#374151;line-height:1.6;"><strong>Interno | Positivo:</strong> ¿En qué somos increíblemente buenos? ¿Qué nos hace únicos?</p>
+                        </div>
+                        <div class="foda-card" style="background:#eff6ff;border-color:#bfdbfe;">
+                            <p style="color:#1d4ed8;font-size:1.1rem;font-weight:900;display:flex;align-items:baseline;gap:4px;"><span class="foda-letra">O</span><span style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.05em;">portunidades</span></p>
+                            <p style="font-size:0.82rem;color:#374151;line-height:1.6;"><strong>Externo | Positivo:</strong> Tendencias del mercado que podemos aprovechar hoy.</p>
+                        </div>
+                        <div class="foda-card" style="background:#fff7ed;border-color:#fed7aa;">
+                            <p style="color:#c2410c;font-size:1.1rem;font-weight:900;display:flex;align-items:baseline;gap:4px;"><span class="foda-letra">D</span><span style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.05em;">ebilidades</span></p>
+                            <p style="font-size:0.82rem;color:#374151;line-height:1.6;"><strong>Interno | Negativo:</strong> ¿Qué nos falta mejorar frente a los demás?</p>
+                        </div>
+                        <div class="foda-card" style="background:#fef2f2;border-color:#fecaca;">
+                            <p style="color:#991b1b;font-size:1.1rem;font-weight:900;display:flex;align-items:baseline;gap:4px;"><span class="foda-letra">A</span><span style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.05em;">menazas</span></p>
+                            <p style="font-size:0.82rem;color:#374151;line-height:1.6;"><strong>Externo | Negativo:</strong> Factores fuera de control (nuevos competidores, leyes).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Actividad -->
+                <div class="actividad-box" style="background:#eff6ff;border-color:#93c5fd;">
+                    <h3 style="font-size:1.15rem;font-weight:900;color:#1e3a8a;margin-bottom:14px;display:flex;align-items:center;gap:10px;">
+                        <i class="fa-solid fa-users" style="font-size:1.4rem;color:#3b82f6;"></i> Actividad Grupal: Nace su Empresa
+                    </h3>
+                    <p style="color:#374151;margin-bottom:14px;">Reúnanse en sus grupos. Hoy van a sentar las bases de la marca que presentarán en el Shark Tank final.</p>
+                    <ul style="padding-left:20px;color:#374151;line-height:2;">
+                        <li>🎯 <strong>Definan la Idea:</strong> ¿Qué producto o servicio van a vender?</li>
+                        <li>🧩 <strong>Las 4 Ps Iniciales:</strong> Producto, Precio, Plaza y Promoción.</li>
+                        <li>⚡ <strong>Mini FODA:</strong> 1 Fortaleza del equipo y 1 Amenaza externa.</li>
+                    </ul>
+                </div>
+
+                <!-- Recursos -->
+                <h3 style="font-size:1.1rem;font-weight:900;color:#111827;margin-bottom:14px;display:flex;align-items:center;gap:8px;"><i class="fa-solid fa-video" style="color:#ef4444;"></i> Recursos Extra</h3>
+                <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;">
+                    <a href="https://www.youtube.com/watch?v=_hJJK6M_LeY" target="_blank" class="recurso-link">
+                        <div style="width:44px;height:44px;background:linear-gradient(135deg,#ef4444,#b91c1c);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="fa-brands fa-youtube" style="color:white;font-size:18px;"></i></div>
+                        <div><p style="font-weight:800;font-size:0.85rem;color:#111827;margin-bottom:3px;">¿Qué es el Marketing?</p><p style="font-size:0.75rem;color:#6b7280;">Concepto y fundamentos.</p></div>
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=8tBHmG3l9IE" target="_blank" class="recurso-link">
+                        <div style="width:44px;height:44px;background:linear-gradient(135deg,#ef4444,#b91c1c);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="fa-brands fa-youtube" style="color:white;font-size:18px;"></i></div>
+                        <div><p style="font-weight:800;font-size:0.85rem;color:#111827;margin-bottom:3px;">Las 4 Ps del Marketing</p><p style="font-size:0.75rem;color:#6b7280;">Explicación práctica con ejemplos.</p></div>
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=8XJcXX2lH5k" target="_blank" class="recurso-link">
+                        <div style="width:44px;height:44px;background:linear-gradient(135deg,#ef4444,#b91c1c);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="fa-brands fa-youtube" style="color:white;font-size:18px;"></i></div>
+                        <div><p style="font-weight:800;font-size:0.85rem;color:#111827;margin-bottom:3px;">Análisis FODA Fácil</p><p style="font-size:0.75rem;color:#6b7280;">Ejemplos reales de empresas mundiales.</p></div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- ==================== MOD 2 ==================== -->
+            <div id="mod2" class="tab-content">
+                <div class="session-tag" style="background:#fce7f3;color:#be185d;"><i class="fa-solid fa-heart"></i> Sesión 2</div>
+                <h2 style="font-size:clamp(1.6rem,4vw,2.6rem);font-weight:900;color:#111827;margin-bottom:10px;line-height:1.2;">El Cliente y la Segmentación 💘</h2>
+                <p style="font-size:1rem;color:#4b5563;border-left:4px solid #ec4899;padding-left:16px;margin-bottom:36px;font-style:italic;line-height:1.7;">El Arte de no Hablarle a la Pared: Si le intentas vender a todo el mundo, terminarás no vendiéndole a nadie.</p>
+
+                <!-- 1. Comportamiento -->
+                <div class="subseccion">
+                    <h3 style="color:#be185d;"><span class="subseccion-icon" style="background:linear-gradient(135deg,#ec4899,#be185d);"><i class="fa-solid fa-brain"></i></span>1. Comportamiento del Consumidor</h3>
+                    <div style="background:#fdf2f8;border:2px solid #fbcfe8;border-radius:14px;padding:20px 24px;display:flex;gap:16px;align-items:flex-start;">
+                        <i class="fa-solid fa-cart-shopping" style="font-size:2rem;color:#f9a8d4;flex-shrink:0;margin-top:4px;"></i>
+                        <p style="color:#374151;line-height:1.75;"><strong>¿Por qué compramos lo que compramos?</strong> Las decisiones raramente son 100% lógicas. Están influenciadas por factores psicológicos (emociones, miedos), sociales (presión de grupo, status) y culturales (tradiciones, creencias).</p>
+                    </div>
+                </div>
+
+                <!-- 2. Segmentación -->
+                <div class="subseccion">
+                    <h3 style="color:#be185d;"><span class="subseccion-icon" style="background:linear-gradient(135deg,#ec4899,#be185d);"><i class="fa-solid fa-chart-pie"></i></span>2. Criterios de Segmentación</h3>
+                    <p style="color:#6b7280;margin-bottom:16px;font-size:0.9rem;">Cómo dividir el mercado gigantesco en grupos pequeños y manejables:</p>
+                    <div class="info-grid">
+                        <div class="info-card" style="background:#eff6ff;border-color:#bfdbfe;">
+                            <h4><span class="ic-badge" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8);"><i class="fa-solid fa-id-card"></i></span><span style="color:#1d4ed8;">DEMOGRÁFICAS</span></h4>
+                            <p style="color:#374151;">👤 Edad, género, ingresos, educación.</p>
+                        </div>
+                        <div class="info-card" style="background:#f0fdf4;border-color:#bbf7d0;">
+                            <h4><span class="ic-badge" style="background:linear-gradient(135deg,#22c55e,#15803d);"><i class="fa-solid fa-earth-americas"></i></span><span style="color:#15803d;">GEOGRÁFICAS</span></h4>
+                            <p style="color:#374151;">🌍 Ubicación, ciudad, país, clima.</p>
+                        </div>
+                        <div class="info-card" style="background:#fdf2f8;border-color:#fbcfe8;">
+                            <h4><span class="ic-badge" style="background:linear-gradient(135deg,#ec4899,#be185d);"><i class="fa-solid fa-bolt"></i></span><span style="color:#be185d;">PSICOGRÁFICAS</span></h4>
+                            <p style="color:#374151;">⚡ Estilo de vida, valores, personalidad e intereses.</p>
+                        </div>
+                        <div class="info-card" style="background:#fff7ed;border-color:#fed7aa;">
+                            <h4><span class="ic-badge" style="background:linear-gradient(135deg,#f97316,#c2410c);"><i class="fa-solid fa-repeat"></i></span><span style="color:#c2410c;">CONDUCTUALES</span></h4>
+                            <p style="color:#374151;">🔄 Frecuencia de uso o lealtad a la marca.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Targeting -->
+                <div class="subseccion">
+                    <h3 style="color:#be185d;"><span class="subseccion-icon" style="background:linear-gradient(135deg,#ec4899,#be185d);"><i class="fa-solid fa-crosshairs"></i></span>3. Targeting — El Mercado Meta</h3>
+                    <div style="background:#111827;color:white;border-radius:16px;padding:22px 28px;">
+                        <p style="font-size:0.75rem;font-weight:800;color:#f9a8d4;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;">El Mercado Meta</p>
+                        <p style="color:#d1d5db;line-height:1.75;">Ya dividiste el mercado (Segmentación). El Targeting es el proceso de <strong style="color:white;">elegir a cuál de esos grupos vas a atacar</strong> con tus recursos, tiempo y dinero. ¿Quién te va a comprar más rápido?</p>
+                    </div>
+                </div>
+
+                <!-- 4. Buyer Persona -->
+                <div class="subseccion">
+                    <h3 style="color:#be185d;"><span class="subseccion-icon" style="background:linear-gradient(135deg,#ec4899,#be185d);"><i class="fa-solid fa-user-astronaut"></i></span>4. Buyer Persona</h3>
+                    <div style="background:linear-gradient(135deg,#ec4899,#be185d);border-radius:16px;padding:22px 28px;position:relative;overflow:hidden;">
+                        <i class="fa-solid fa-user-circle" style="position:absolute;right:-20px;bottom:-20px;font-size:8rem;color:rgba(255,255,255,0.15);"></i>
+                        <p style="font-size:0.75rem;font-weight:800;color:rgba(255,255,255,0.75);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;">Tu Cliente Ficticio</p>
+                        <p style="color:white;line-height:1.75;position:relative;z-index:1;">Ponerle cara y nombre a tu targeting. En vez de "Hombres 15-25 años", dices: <em>"Diego, 16 años, le gusta el anime, tiene ansiedad al exponer en público y sigue a Ibai Llanos".</em> ¡Hace la estrategia mucho más humana!</p>
+                    </div>
+                </div>
+
+                <!-- 5. Posicionamiento -->
+                <div class="subseccion">
+                    <h3 style="color:#be185d;"><span class="subseccion-icon" style="background:linear-gradient(135deg,#ec4899,#be185d);"><i class="fa-solid fa-map-pin"></i></span>5. Posicionamiento</h3>
+                    <div style="background:white;border-radius:16px;padding:22px 28px;border-left:8px solid #b5d52b;box-shadow:0 2px 12px rgba(0,0,0,0.06);">
+                        <p style="color:#374151;line-height:1.75;">El posicionamiento es <strong>el lugar que quieres ocupar en la mente del consumidor</strong> frente a tu competencia. Si digo "Cielo", piensas en agua barata. Si digo "Evian", piensas en agua premium. ¿En qué quieres que piensen cuando escuchen tu marca?</p>
+                    </div>
+                </div>
+
+                <!-- Actividad -->
+                <div class="actividad-box" style="background:#fdf2f8;border-color:#fbcfe8;">
+                    <h3 style="font-size:1.15rem;font-weight:900;color:#831843;margin-bottom:14px;display:flex;align-items:center;gap:10px;"><i class="fa-solid fa-users" style="font-size:1.4rem;color:#ec4899;"></i> Actividad Grupal: El Perfil Stalker</h3>
+                    <p style="color:#374151;margin-bottom:14px;">Con su equipo, definan exactamente a quién le van a vender. Creen su <strong>Buyer Persona</strong>:</p>
+                    <ul style="padding-left:20px;color:#374151;line-height:2;">
+                        <li>👤 Denle un nombre y edad. Dibujen su avatar.</li>
+                        <li>😨 ¿A qué le tiene miedo? ¿Qué le frustra de los productos actuales?</li>
+                        <li>📱 Bio de Instagram: ¿A qué cantantes sigue? ¿TikTok o Twitch?</li>
+                    </ul>
+                </div>
+
+                <h3 style="font-size:1.1rem;font-weight:900;color:#111827;margin-bottom:14px;display:flex;align-items:center;gap:8px;"><i class="fa-solid fa-video" style="color:#ef4444;"></i> Recursos Extra</h3>
+                <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;">
+                    <a href="https://www.youtube.com/watch?v=T_55g73tJDE" target="_blank" class="recurso-link">
+                        <div style="width:44px;height:44px;background:linear-gradient(135deg,#ef4444,#b91c1c);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="fa-brands fa-youtube" style="color:white;font-size:18px;"></i></div>
+                        <div><p style="font-weight:800;font-size:0.85rem;color:#111827;margin-bottom:3px;">¿Qué es el Neuromarketing?</p><p style="font-size:0.75rem;color:#6b7280;">Cómo funciona el cerebro al comprar (Jürgen Klarić).</p></div>
+                    </a>
+                    <a href="https://www.hubspot.es/make-my-persona" target="_blank" class="recurso-link">
+                        <div style="width:44px;height:44px;background:linear-gradient(135deg,#f97316,#c2410c);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="fa-solid fa-user-astronaut" style="color:white;font-size:18px;"></i></div>
+                        <div><p style="font-weight:800;font-size:0.85rem;color:#111827;margin-bottom:3px;">Generador de Buyer Persona</p><p style="font-size:0.75rem;color:#6b7280;">Herramienta interactiva de HubSpot.</p></div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- ==================== MOD 3 ==================== -->
+            <div id="mod3" class="tab-content">
+                <div class="session-tag" style="background:#ede9fe;color:#7e22ce;"><i class="fa-solid fa-bullhorn"></i> Sesión 3</div>
+                <h2 style="font-size:clamp(1.6rem,4vw,2.6rem);font-weight:900;color:#111827;margin-bottom:10px;line-height:1.2;">Publicidad y Promoción 📢</h2>
+                <p style="font-size:1rem;color:#4b5563;border-left:4px solid #a855f7;padding-left:16px;margin-bottom:36px;font-style:italic;line-height:1.7;">Gritar Menos, Conectar Más: Cómo comunicamos nuestra propuesta de valor al mundo para que la escuchen.</p>
+
+                <!-- 1. Mezcla -->
+                <div class="subseccion">
+                    <h3 style="color:#7e22ce;"><span class="subseccion-icon" style="background:linear-gradient(135deg,#a855f7,#7e22ce);"><i class="fa-solid fa-layer-group"></i></span>1. La Mezcla de Comunicación</h3>
+                    <div class="mix-grid">
+                        <div class="mix-card"><i class="fa-solid fa-rectangle-ad" style="color:#a855f7;"></i><span>Publicidad</span></div>
+                        <div class="mix-card"><i class="fa-solid fa-handshake" style="color:#3b82f6;"></i><span>Relaciones P.</span></div>
+                        <div class="mix-card"><i class="fa-solid fa-comments-dollar" style="color:#22c55e;"></i><span>Venta Personal</span></div>
+                        <div class="mix-card"><i class="fa-solid fa-percent" style="color:#ef4444;"></i><span>Promociones</span></div>
+                    </div>
+                </div>
+
+                <!-- 2. Trad vs Digital -->
+                <div class="subseccion">
+                    <h3 style="color:#7e22ce;"><span class="subseccion-icon" style="background:linear-gradient(135deg,#a855f7,#7e22ce);"><i class="fa-solid fa-scale-balanced"></i></span>2. Tradicional vs. Digital</h3>
+                    <div class="vs-grid">
+                        <div style="background:#f9fafb;border:2px solid #e5e7eb;border-radius:16px;padding:20px;">
+                            <h4 style="font-weight:800;color:#374151;margin-bottom:8px;display:flex;align-items:center;gap:8px;"><i class="fa-solid fa-tv" style="font-size:1.2rem;"></i> Alcance Masivo</h4>
+                            <p style="font-size:0.85rem;color:#6b7280;line-height:1.6;">TV y Radio: llegas a millones pero es muy caro y no puedes elegir quién lo ve.</p>
+                        </div>
+                        <div style="background:#faf5ff;border:2px solid #e9d5ff;border-radius:16px;padding:20px;">
+                            <h4 style="font-weight:800;color:#7e22ce;margin-bottom:8px;display:flex;align-items:center;gap:8px;"><i class="fa-solid fa-mobile-screen" style="font-size:1.2rem;color:#a855f7;"></i> Precisión Quirúrgica</h4>
+                            <p style="font-size:0.85rem;color:#374151;line-height:1.6;">Con IG o Google Ads le dices al sistema: <em>"Muéstrale esto solo a chamos de 15 años a los que les guste el fútbol."</em></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3 y 4 -->
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:28px;">
+                    <div>
+                        <div class="subseccion" style="margin-bottom:0;">
+                            <h3 style="color:#7e22ce;"><span class="subseccion-icon" style="background:linear-gradient(135deg,#a855f7,#7e22ce);"><i class="fa-solid fa-pen-nib"></i></span>3. Estrategia Creativa</h3>
+                            <div style="background:white;border:2px solid #e5e7eb;border-radius:16px;padding:18px;">
+                                <div style="display:flex;flex-direction:column;gap:12px;">
+                                    <div style="display:flex;align-items:flex-start;gap:10px;"><i class="fa-solid fa-eye" style="color:#a855f7;font-size:1.1rem;margin-top:2px;flex-shrink:0;"></i><div><strong style="font-size:0.85rem;">Detener el Scroll</strong><p style="font-size:0.78rem;color:#6b7280;margin-top:2px;">Tienes 3 segs para llamar la atención.</p></div></div>
+                                    <div style="display:flex;align-items:flex-start;gap:10px;"><i class="fa-solid fa-keyboard" style="color:#a855f7;font-size:1.1rem;margin-top:2px;flex-shrink:0;"></i><div><strong style="font-size:0.85rem;">El Copy</strong><p style="font-size:0.78rem;color:#6b7280;margin-top:2px;">Escribir para persuadir, no para aburrir.</p></div></div>
+                                    <div style="display:flex;align-items:flex-start;gap:10px;"><i class="fa-solid fa-arrow-pointer" style="color:#a855f7;font-size:1.1rem;margin-top:2px;flex-shrink:0;"></i><div><strong style="font-size:0.85rem;">El CTA</strong><p style="font-size:0.78rem;color:#6b7280;margin-top:2px;">Llamado a la Acción: "Haz clic aquí".</p></div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="subseccion" style="margin-bottom:0;">
+                            <h3 style="color:#7e22ce;"><span class="subseccion-icon" style="background:linear-gradient(135deg,#a855f7,#7e22ce);"><i class="fa-solid fa-tower-cell"></i></span>4. Canales y Medios</h3>
+                            <div style="background:white;border:2px solid #e5e7eb;border-radius:16px;padding:18px;">
+                                <div class="canal-row" style="background:#f0f9ff;border-color:#bae6fd;"><i class="fa-brands fa-linkedin" style="color:#0077b5;font-size:1.2rem;width:22px;"></i><p style="font-size:0.82rem;color:#374151;"><strong>LinkedIn</strong> — Reclutamiento y B2B.</p></div>
+                                <div class="canal-row" style="background:#fdf4ff;border-color:#e9d5ff;"><i class="fa-brands fa-tiktok" style="color:#000;font-size:1.2rem;width:22px;"></i><p style="font-size:0.82rem;color:#374151;"><strong>TikTok / Reels</strong> — Adolescentes y ropa.</p></div>
+                                <div class="canal-row" style="background:#f0fdf4;border-color:#bbf7d0;"><i class="fa-solid fa-sign" style="color:#15803d;font-size:1.2rem;width:22px;"></i><p style="font-size:0.82rem;color:#374151;"><strong>Vallas</strong> — Comida rápida y alto tráfico.</p></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. ROI -->
+                <div class="subseccion">
+                    <h3 style="color:#7e22ce;"><span class="subseccion-icon" style="background:linear-gradient(135deg,#a855f7,#7e22ce);"><i class="fa-solid fa-chart-line"></i></span>5. Presupuesto y ROI</h3>
+                    <div style="background:#f0fdf4;border:2px solid #bbf7d0;border-radius:16px;padding:22px 28px;display:flex;gap:20px;align-items:center;">
+                        <i class="fa-solid fa-sack-dollar" style="font-size:3rem;color:#16a34a;flex-shrink:0;"></i>
+                        <div>
+                            <p style="font-weight:900;font-size:1.1rem;color:#111827;margin-bottom:6px;">ROI — Retorno de Inversión</p>
+                            <p style="color:#374151;line-height:1.7;font-size:0.9rem;">El marketing no es un gasto, es una inversión. Si metes $10 en ads y ganas $50 en ventas… ¡tienes un ROI positivo! 🎉</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Actividad -->
+                <div class="actividad-box" style="background:linear-gradient(135deg,#4f46e5,#7e22ce);border-color:#7c3aed;color:white;">
+                    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,0.2);">
+                        <h3 style="font-size:1.15rem;font-weight:900;display:flex;align-items:center;gap:10px;color:white;"><i class="fa-solid fa-clapperboard" style="color:#fde047;font-size:1.4rem;"></i> ¡Actividad: Su propia Publicidad!</h3>
+                        <span style="background:rgba(255,255,255,0.2);padding:4px 14px;border-radius:999px;font-size:0.7rem;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;">Para el Shark Tank</span>
+                    </div>
+                    <p style="margin-bottom:18px;color:rgba(255,255,255,0.9);line-height:1.7;">Creen una pieza publicitaria real para su empresa. Elijan <strong>UNO</strong> de estos formatos:</p>
+                    <div class="reto-grid">
+                        <div class="reto-card" style="border-color:#000;">
+                            <i class="fa-brands fa-tiktok" style="color:#000;"></i>
+                            <h4 style="font-weight:800;font-size:0.9rem;margin-bottom:6px;color:#111;">Video Corto</h4>
+                            <p style="font-size:0.78rem;color:#374151;">Reel máx 30s con hook explosivo en los primeros 3s.</p>
+                        </div>
+                        <div class="reto-card" style="border-color:#3b82f6;">
+                            <i class="fa-solid fa-camera" style="color:#3b82f6;"></i>
+                            <h4 style="font-weight:800;font-size:0.9rem;margin-bottom:6px;color:#111;">Gráfica Canva</h4>
+                            <p style="font-size:0.78rem;color:#374151;">Diseño del producto con Copy y Call To Action.</p>
+                        </div>
+                        <div class="reto-card" style="border-color:#2dd4bf;">
+                            <i class="fa-solid fa-robot" style="color:#2dd4bf;"></i>
+                            <h4 style="font-weight:800;font-size:0.9rem;margin-bottom:6px;color:#111;">Campaña 100% IA</h4>
+                            <p style="font-size:0.78rem;color:#374151;">Imagen en Leonardo.ai + jingle/canción.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 style="font-size:1.1rem;font-weight:900;color:#111827;margin-bottom:14px;display:flex;align-items:center;gap:8px;"><i class="fa-solid fa-video" style="color:#ef4444;"></i> Recursos Extra</h3>
+                <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;">
+                    <a href="https://www.youtube.com/watch?v=S8pB4Wv0e_s" target="_blank" class="recurso-link">
+                        <div style="width:44px;height:44px;background:linear-gradient(135deg,#ef4444,#b91c1c);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="fa-brands fa-youtube" style="color:white;font-size:18px;"></i></div>
+                        <div><p style="font-weight:800;font-size:0.85rem;color:#111827;margin-bottom:3px;">El poder del Inbound Marketing</p><p style="font-size:0.75rem;color:#6b7280;">Cómo hacer que los clientes vengan a ti.</p></div>
+                    </a>
+                    <a href="https://www.adsoftheworld.com/" target="_blank" class="recurso-link">
+                        <div style="width:44px;height:44px;background:linear-gradient(135deg,#f59e0b,#d97706);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="fa-solid fa-lightbulb" style="color:white;font-size:18px;"></i></div>
+                        <div><p style="font-weight:800;font-size:0.85rem;color:#111827;margin-bottom:3px;">Ads of the World</p><p style="font-size:0.75rem;color:#6b7280;">Los mejores anuncios creativos del mundo.</p></div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- ==================== MOD 4 ==================== -->
+            <div id="mod4" class="tab-content">
+                <div class="session-tag" style="background:#ffedd5;color:#c2410c;"><i class="fa-solid fa-magnifying-glass-chart"></i> Sesión 4</div>
+                <h2 style="font-size:clamp(1.6rem,4vw,2.6rem);font-weight:900;color:#111827;margin-bottom:10px;line-height:1.2;">Investigación de Mercado 📊</h2>
+                <p style="font-size:1rem;color:#4b5563;border-left:4px solid #f97316;padding-left:16px;margin-bottom:36px;font-style:italic;line-height:1.7;">Escuchando el Ruido del Mercado: Para dejar de adivinar y empezar a decidir con datos reales.</p>
+
+                <!-- 1. Cual/Cuant -->
+                <div class="subseccion">
+                    <h3 style="color:#c2410c;"><span class="subseccion-icon" style="background:linear-gradient(135deg,#f97316,#c2410c);"><i class="fa-solid fa-microscope"></i></span>1. Cualitativa vs. Cuantitativa</h3>
+                    <div class="research-grid">
+                        <div style="background:white;border:2px solid #e5e7eb;border-radius:16px;padding:20px;">
+                            <h4 style="color:#1d4ed8;font-weight:800;font-size:1rem;margin-bottom:8px;display:flex;align-items:center;gap:8px;"><i class="fa-solid fa-comments" style="font-size:1.3rem;color:#3b82f6;"></i> Cualitativa</h4>
+                            <p style="font-size:0.85rem;color:#374151;line-height:1.7;">Responde al <strong>¿Por qué?</strong> Se hace a pocas personas pero se habla mucho (Entrevistas, Focus Groups).</p>
+                        </div>
+                        <div style="background:#fff7ed;border:2px solid #fed7aa;border-radius:16px;padding:20px;">
+                            <h4 style="color:#c2410c;font-weight:800;font-size:1rem;margin-bottom:8px;display:flex;align-items:center;gap:8px;"><i class="fa-solid fa-chart-column" style="font-size:1.3rem;color:#f97316;"></i> Cuantitativa</h4>
+                            <p style="font-size:0.85rem;color:#374151;line-height:1.7;">Responde al <strong>¿Cuántos?</strong> Se hace a muchas personas (Encuestas). Estadísticas y validación.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Diseño encuestas -->
+                <div class="subseccion">
+                    <h3 style="color:#c2410c;"><span class="subseccion-icon" style="background:linear-gradient(135deg,#f97316,#c2410c);"><i class="fa-solid fa-clipboard-question"></i></span>2. Diseño de Encuestas</h3>
+                    <p style="color:#6b7280;margin-bottom:14px;font-size:0.9rem;">Redacta preguntas que no sesguen la respuesta. Tipos comunes:</p>
+                    <div class="enc-row" style="background:#eff6ff;border-color:#bfdbfe;"><strong style="color:#1d4ed8;font-size:0.85rem;">📝 Abiertas:</strong> <span style="font-size:0.82rem;color:#374151;"> "¿Qué opinas del empaque?" (Difíciles de graficar).</span></div>
+                    <div class="enc-row" style="background:#f0fdf4;border-color:#bbf7d0;"><strong style="color:#15803d;font-size:0.85rem;">✅ Cerradas:</strong> <span style="font-size:0.82rem;color:#374151;"> "¿Compraste zapatos este mes? Sí/No" (Fáciles de graficar).</span></div>
+                    <div class="enc-row" style="background:#fff7ed;border-color:#fed7aa;"><strong style="color:#c2410c;font-size:0.85rem;">📊 Escala de Likert:</strong> <span style="font-size:0.82rem;color:#374151;"> "Del 1 al 5, ¿qué tan satisfecho estás?"</span></div>
+                </div>
+
+                <!-- 3. Muestreo -->
+                <div class="subseccion">
+                    <h3 style="color:#c2410c;"><span class="subseccion-icon" style="background:linear-gradient(135deg,#f97316,#c2410c);"><i class="fa-solid fa-users-viewfinder"></i></span>3. Muestreo</h3>
+                    <div style="background:#111827;border-radius:16px;padding:22px 28px;position:relative;overflow:hidden;">
+                        <i class="fa-solid fa-users-rays" style="position:absolute;right:-10px;bottom:-10px;font-size:7rem;color:rgba(255,255,255,0.07);"></i>
+                        <p style="color:#d1d5db;line-height:1.75;position:relative;z-index:1;">No necesitas encuestar a todo el país. Solo necesitas una <strong style="color:white;">muestra representativa</strong> que estadísticamente refleje a tu Buyer Persona de manera exacta.</p>
+                    </div>
+                </div>
+
+                <!-- 4. Herramientas -->
+                <div class="subseccion">
+                    <h3 style="color:#c2410c;"><span class="subseccion-icon" style="background:linear-gradient(135deg,#f97316,#c2410c);"><i class="fa-solid fa-laptop-file"></i></span>4. Herramientas Digitales</h3>
+                    <div class="tool-row"><i class="fa-brands fa-google" style="color:#4285F4;font-size:1.4rem;width:28px;"></i><span style="font-weight:700;color:#374151;">Google Forms</span></div>
+                    <div class="tool-row"><i class="fa-solid fa-table-list" style="color:#374151;font-size:1.4rem;width:28px;"></i><span style="font-weight:700;color:#374151;">Typeform</span></div>
+                    <div class="tool-row"><i class="fa-solid fa-check-to-slot" style="color:#22c55e;font-size:1.4rem;width:28px;"></i><span style="font-weight:700;color:#374151;">SurveyMonkey</span></div>
+                </div>
+
+                <!-- 5. Insights -->
+                <div class="subseccion">
+                    <h3 style="color:#c2410c;"><span class="subseccion-icon" style="background:linear-gradient(135deg,#f97316,#c2410c);"><i class="fa-solid fa-lightbulb"></i></span>5. Análisis e Insights</h3>
+                    <div class="insight-box">
+                        <p style="color:#374151;line-height:1.7;margin-bottom:14px;">Los datos sueltos no sirven de nada. Un <strong>Insight</strong> convierte una estadística en una decisión real:</p>
+                        <div class="insight-row"><p style="font-size:0.88rem;color:#374151;"><strong>📊 Dato:</strong> "El 70% prefiere el envase azul y el 90% lo usa al salir del gimnasio."</p></div>
+                        <div class="insight-row" style="border-color:#fed7aa;background:#fff7ed;"><p style="font-size:0.88rem;color:#c2410c;"><strong>💡 Insight:</strong> "Cambiamos al azul y ponemos la publicidad exclusivamente en gimnasios."</p></div>
+                    </div>
+                </div>
+
+                <!-- Actividad -->
+                <div class="actividad-box" style="background:#fff7ed;border-color:#fed7aa;">
+                    <h3 style="font-size:1.15rem;font-weight:900;color:#7c2d12;margin-bottom:14px;display:flex;align-items:center;gap:10px;"><i class="fa-solid fa-users" style="font-size:1.4rem;color:#f97316;"></i> Actividad Grupal: Valida tu Empresa</h3>
+                    <ul style="padding-left:20px;color:#374151;line-height:2;">
+                        <li>📱 Abran Google Forms en sus teléfonos.</li>
+                        <li>🎯 Diseñen una encuesta de <strong>solo 5 preguntas</strong> estratégicas.</li>
+                        <li>🚫 Regla de oro: No pregunten "¿Comprarías?". Pregunten sobre el problema.</li>
+                        <li>👥 Envíen el link a 10 amigos y preparen los Insights para el Shark Tank.</li>
+                    </ul>
+                </div>
+
+                <h3 style="font-size:1.1rem;font-weight:900;color:#111827;margin-bottom:14px;display:flex;align-items:center;gap:8px;"><i class="fa-solid fa-video" style="color:#ef4444;"></i> Recursos Extra</h3>
+                <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;">
+                    <a href="https://www.youtube.com/watch?v=t5J3V-pXW_4" target="_blank" class="recurso-link">
+                        <div style="width:44px;height:44px;background:linear-gradient(135deg,#ef4444,#b91c1c);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="fa-brands fa-youtube" style="color:white;font-size:18px;"></i></div>
+                        <div><p style="font-weight:800;font-size:0.85rem;color:#111827;margin-bottom:3px;">Investigación de Mercado Gratis</p><p style="font-size:0.75rem;color:#6b7280;">Cómo validar ideas sin presupuesto.</p></div>
+                    </a>
+                    <a href="https://docs.google.com/forms" target="_blank" class="recurso-link">
+                        <div style="width:44px;height:44px;background:linear-gradient(135deg,#3b82f6,#1d4ed8);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="fa-brands fa-google" style="color:white;font-size:18px;"></i></div>
+                        <div><p style="font-weight:800;font-size:0.85rem;color:#111827;margin-bottom:3px;">Google Forms</p><p style="font-size:0.75rem;color:#6b7280;">Encuestas rápidas desde el celular.</p></div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- ==================== MOD 5 ==================== -->
+            <div id="mod5" class="tab-content">
+                <div class="session-tag" style="background:#fef2f2;color:#991b1b;"><i class="fa-solid fa-trophy"></i> Sesión 5</div>
+                <h2 style="font-size:clamp(1.6rem,4vw,2.6rem);font-weight:900;color:#111827;margin-bottom:10px;line-height:1.2;">El Gran Final: Shark Tank 🦈</h2>
+
+                <div style="background:linear-gradient(135deg,#dc2626,#7f1d1d);border-radius:20px;padding:clamp(24px,5vw,40px);text-align:center;margin-bottom:36px;position:relative;overflow:hidden;">
+                    <i class="fa-solid fa-water" style="position:absolute;right:-20px;bottom:-20px;font-size:10rem;color:rgba(255,255,255,0.07);"></i>
+                    <h3 style="font-weight:900;font-size:clamp(1.4rem,4vw,2rem);color:white;margin-bottom:10px;position:relative;">Es su momento de brillar ⭐</h3>
+                    <p style="color:#fca5a5;font-size:0.95rem;line-height:1.7;max-width:520px;margin:0 auto;position:relative;">Tienen <strong style="color:white;">5 minutos</strong> para convencer a los "Tiburones" (jueces) de que su proyecto es el mejor pensado y tiene el marketing más sólido.</p>
+                </div>
+
+                <h3 style="font-weight:900;font-size:1.4rem;color:#111827;text-align:center;margin-bottom:28px;">Estructura del Pitch 🎤</h3>
+
+                <div class="pitch-grid">
+                    <div class="pitch-card">
+                        <div class="pitch-num">1</div>
+                        <h4 style="font-weight:800;color:#111827;margin-bottom:8px;">🎣 El Gancho y El Problema</h4>
+                        <p style="font-size:0.85rem;color:#6b7280;line-height:1.6;">Empiecen con una estadística impactante o una historia corta. Expliquen qué problema doloroso están resolviendo.</p>
+                    </div>
+                    <div class="pitch-card">
+                        <div class="pitch-num">2</div>
+                        <h4 style="font-weight:800;color:#111827;margin-bottom:8px;">👥 Su Cliente Ideal</h4>
+                        <p style="font-size:0.85rem;color:#6b7280;line-height:1.6;">Presenten a su Buyer Persona. "Este producto es para Sofía, 16 años, sufre estudiando química…"</p>
+                    </div>
+                    <div class="pitch-card">
+                        <div class="pitch-num">3</div>
+                        <h4 style="font-weight:800;color:#111827;margin-bottom:8px;">💡 La Solución (Las 4 P's)</h4>
+                        <p style="font-size:0.85rem;color:#6b7280;line-height:1.6;">Muestren el Producto, el Precio, la Plaza y su estrategia de Promoción general.</p>
+                    </div>
+                    <div class="pitch-card" style="background:#fef2f2;border-color:#fecaca;">
+                        <div class="pitch-num" style="background:#dc2626;"><i class="fa-solid fa-play" style="font-size:0.85rem;"></i></div>
+                        <h4 style="font-weight:900;color:#991b1b;margin-bottom:8px;">🎬 ¡Proyectar la Publicidad!</h4>
+                        <p style="font-size:0.85rem;color:#b91c1c;line-height:1.6;font-weight:600;">Es el clímax. Pongan play al video o muestren el poster de IA del reto de la sesión 3.</p>
+                    </div>
+                </div>
+
+                <div class="tip-box">
+                    <h4 style="font-weight:900;font-size:1.1rem;color:#92400e;display:flex;justify-content:center;align-items:center;gap:8px;margin-bottom:8px;"><i class="fa-solid fa-crown" style="color:#f59e0b;font-size:1.3rem;"></i> Tip Pro para Ganar</h4>
+                    <p style="font-size:0.88rem;color:#374151;line-height:1.7;">Mencionen los resultados de su encuesta: <em>"Entrevistamos a 20 alumnos y el 80% afirmó que pagaría por nuestra solución."</em> <br><strong>Los datos matan opiniones. 📊</strong></p>
+                </div>
+
+                <h3 style="font-size:1.1rem;font-weight:900;color:#111827;margin-bottom:14px;display:flex;align-items:center;gap:8px;"><i class="fa-solid fa-video" style="color:#ef4444;"></i> Recursos Extra</h3>
+                <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;">
+                    <a href="https://www.youtube.com/watch?v=wXceN3w3uQ0" target="_blank" class="recurso-link">
+                        <div style="width:44px;height:44px;background:linear-gradient(135deg,#ef4444,#b91c1c);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="fa-brands fa-youtube" style="color:white;font-size:18px;"></i></div>
+                        <div><p style="font-weight:800;font-size:0.85rem;color:#111827;margin-bottom:3px;">Cómo hacer un Pitch Perfecto</p><p style="font-size:0.75rem;color:#6b7280;">Oratoria y persuasión para vender tu idea.</p></div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- ==================== IA TOOLS ==================== -->
+            <div id="ia-tools" class="tab-content">
+                <div class="session-tag" style="background:linear-gradient(135deg,#0d9488,#0891b2);color:white;"><i class="fa-solid fa-wand-magic-sparkles"></i> Bonus Track</div>
+                <h2 style="font-size:clamp(1.6rem,4vw,2.6rem);font-weight:900;color:#111827;margin-bottom:10px;line-height:1.2;">Tu Agencia de IA 🤖</h2>
+                <p style="font-size:1rem;color:#4b5563;border-left:4px solid #0d9488;padding-left:16px;margin-bottom:36px;line-height:1.7;">Trabaja más inteligente, no más duro. Estas son las herramientas secretas para potenciar tu marketing totalmente gratis.</p>
+
+                <div style="display:flex;flex-direction:column;gap:20px;">
+
+                    <!-- ChatGPT -->
+                    <div class="ia-card" style="border-color:#bbf7d0;">
+                        <div class="ia-icon" style="background:#dcfce7;"><i class="fa-solid fa-comment-dots" style="color:#16a34a;"></i></div>
+                        <div style="flex:1;">
+                            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;">
+                                <h3 style="font-weight:900;font-size:1.2rem;color:#111827;">ChatGPT / Claude</h3>
+                                <span style="background:#dcfce7;color:#15803d;border:2px solid #bbf7d0;padding:4px 12px;border-radius:999px;font-size:0.72rem;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;">Textos & Ideas</span>
+                            </div>
+                            <p style="color:#6b7280;margin-bottom:12px;font-size:0.88rem;line-height:1.6;">Tu asistente creativo y redactor publicitario personal (Copywriter).</p>
+                            <div class="prompt-box">
+                                <p class="label">Copia y pega este Prompt:</p>
+                                <p class="text">"Actúa como un experto en marketing digital. Escríbeme un guion de 30 segundos para un video de TikTok sobre [Tu Producto]. Debe tener un gancho polémico en los primeros 3 segundos y terminar con un llamado a la acción claro."</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Canva -->
+                    <div class="ia-card" style="border-color:#bfdbfe;">
+                        <div class="ia-icon" style="background:#dbeafe;"><i class="fa-solid fa-palette" style="color:#1d4ed8;"></i></div>
+                        <div style="flex:1;">
+                            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;">
+                                <h3 style="font-weight:900;font-size:1.2rem;color:#111827;">Canva (Estudio Mágico)</h3>
+                                <span style="background:#dbeafe;color:#1d4ed8;border:2px solid #bfdbfe;padding:4px 12px;border-radius:999px;font-size:0.72rem;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;">Diseño Visual</span>
+                            </div>
+                            <p style="color:#6b7280;margin-bottom:12px;font-size:0.88rem;line-height:1.6;">Ideal para las diapositivas del Shark Tank, mockups de tu producto y posts de IG.</p>
+                            <div style="background:#eff6ff;border:2px solid #bfdbfe;border-radius:12px;padding:14px 18px;display:flex;gap:10px;align-items:flex-start;">
+                                <i class="fa-solid fa-star" style="color:#f59e0b;flex-shrink:0;margin-top:2px;"></i>
+                                <p style="font-size:0.82rem;color:#374151;line-height:1.6;"><strong>Truco IA:</strong> Busca "Generación de imágenes" dentro de Canva, escribe lo que te imaginas y la IA lo dibujará por ti en segundos.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CapCut -->
+                    <div class="ia-card" style="border-color:#d1d5db;">
+                        <div class="ia-icon" style="background:#f9fafb;"><i class="fa-solid fa-scissors" style="color:#374151;"></i></div>
+                        <div style="flex:1;">
+                            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;">
+                                <h3 style="font-weight:900;font-size:1.2rem;color:#111827;">CapCut Desktop/App</h3>
+                                <span style="background:#f3f4f6;color:#374151;border:2px solid #d1d5db;padding:4px 12px;border-radius:999px;font-size:0.72rem;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;">Video & Sonido</span>
+                            </div>
+                            <p style="color:#6b7280;margin-bottom:12px;font-size:0.88rem;line-height:1.6;">La herramienta definitiva si van a grabar un comercial para el reto de publicidad.</p>
+                            <div style="background:#f9fafb;border:2px solid #e5e7eb;border-radius:12px;padding:14px 18px;display:flex;gap:10px;align-items:flex-start;">
+                                <i class="fa-solid fa-star" style="color:#f59e0b;flex-shrink:0;margin-top:2px;"></i>
+                                <p style="font-size:0.82rem;color:#374151;line-height:1.6;"><strong>Truco IA:</strong> "Subtítulos Automáticos" en 1 clic (los videos sin subtítulos pierden al 80% de la audiencia) y "Mejorar Voz" para quitar el ruido de fondo.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</main>
+
+<!-- Footer -->
+<footer style="background:#111827;color:#9ca3af;padding:24px 20px;text-align:center;border-top:4px solid #b5d52b;margin-top:auto;">
+    <p style="font-weight:800;font-size:0.85rem;color:white;margin-bottom:4px;">Voluntariado Administración y Contaduría — UCAB</p>
+    <p style="font-size:0.75rem;">Programa Marke-teens © 2024</p>
+</footer>
+
+<script>
+    function toggleMenu() {
+        const s = document.getElementById('sidebar-menu');
+        const o = document.getElementById('sidebar-overlay');
+        if (s.style.transform === 'translateX(0px)' || s.style.transform === 'translateX(0%)') {
+            s.style.transform = 'translateX(-100%)';
+            o.style.opacity = '0';
+            setTimeout(() => o.style.display = 'none', 300);
+        } else {
+            s.style.transform = 'translateX(0%)';
+            o.style.display = 'block';
+            setTimeout(() => o.style.opacity = '1', 10);
+        }
+    }
+    function showHome() {
+        document.getElementById('view-dashboard').classList.remove('active');
+        setTimeout(() => document.getElementById('view-home').classList.add('active'), 50);
+        document.getElementById('btn-home-nav').style.display = 'none';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function goToModule(tabName) {
+        document.getElementById('view-home').classList.remove('active');
+        setTimeout(() => {
+            document.getElementById('view-dashboard').classList.add('active');
+            openTab(tabName);
+            if (window.innerWidth > 1024) document.getElementById('btn-home-nav').style.display = 'flex';
+        }, 300);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function openTab(tabName) {
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        document.getElementById(tabName).classList.add('active');
+    }
+    function filterMenu(v) {
+        v = v.toLowerCase();
+        document.querySelectorAll('.menu-item').forEach(el => {
+            el.style.display = el.dataset.name.includes(v) ? 'flex' : 'none';
+        });
+    }
+</script>
+</body>
+</html>
